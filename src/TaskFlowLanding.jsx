@@ -109,7 +109,7 @@ export default function TaskFlowLanding() {
       </section>
 
       {/* Pricing Section */}
-      <section id="pricing" className="py-16 px-6 text-center max-w-6xl mx-auto">
+      <section id="pricing" className="scroll-mt-16 py-16 px-6 text-center max-w-6xl mx-auto">
         <h2 data-aos="fade-up" className="text-3xl font-bold mb-10">Choose Your Plan</h2>
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
           {[
