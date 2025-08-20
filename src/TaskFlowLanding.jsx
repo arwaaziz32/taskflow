@@ -2,54 +2,36 @@ import { useEffect } from "react";
 import { motion, useScroll, useTransform } from "framer-motion";
 import AOS from "aos";
 import "aos/dist/aos.css";
+import Navbar from "./Navbar";
 
 export default function TaskFlowLanding() {
   useEffect(() => {
-    AOS.init({
-      duration: 800,
-      easing: "ease-out",
-      once: true,
-      offset: 100,
-    });
+    AOS.init({ duration: 800, easing: "ease-out", once: true, offset: 100 });
   }, []);
 
   const { scrollYProgress } = useScroll();
   const clock1Y = useTransform(scrollYProgress, [0, 1], [0, 100]);
   const clock2Y = useTransform(scrollYProgress, [0, 1], [0, 100]);
 
-  const fadeUp = {
-    hidden: { opacity: 0, y: 30 },
-    visible: {
-      opacity: 1,
-      y: 0,
-      transition: { duration: 0.7, ease: [0.22, 1, 0.36, 1] },
-    },
-  };
-
   const featureVariants = [
     {
       hidden: { opacity: 0, x: -30, y: -30 },
       visible: {
-        opacity: 1,
-        x: 0,
-        y: 0,
+        opacity: 1, x: 0, y: 0,
         transition: { duration: 0.8, ease: [0.22, 1, 0.36, 1] },
       },
     },
     {
       hidden: { opacity: 0, y: 30 },
       visible: {
-        opacity: 1,
-        y: 0,
+        opacity: 1, y: 0,
         transition: { duration: 0.8, ease: [0.22, 1, 0.36, 1] },
       },
     },
     {
       hidden: { opacity: 0, x: 30, y: -30 },
       visible: {
-        opacity: 1,
-        x: 0,
-        y: 0,
+        opacity: 1, x: 0, y: 0,
         transition: { duration: 0.8, ease: [0.22, 1, 0.36, 1] },
       },
     },
@@ -57,14 +39,10 @@ export default function TaskFlowLanding() {
 
   return (
     <div className="bg-white text-gray-800 font-sans">
-      {/* Hero Section */}
-      <section className="relative bg-white pt-24 pb-4 flex flex-col">
-        {/* Logo top left */}
-        <div className="absolute top-8 left-8">
-          <span className="text-lg font-bold text-purple-900 tracking-widest">TASKFLOW</span>
-        </div>
+      <Navbar />
 
-        {/* Centered block with left-aligned content */}
+      {/* Hero Section */}
+      <section id="home" className="relative pt-32 pb-4 flex flex-col">
         <div className="w-full max-w-3xl px-8 mx-auto">
           <h1 className="text-4xl md:text-7xl font-extrabold text-gray-900 mb-8 leading-tight text-left">
             Life’s better<br />when it’s in flow.
@@ -74,7 +52,7 @@ export default function TaskFlowLanding() {
           </button>
         </div>
 
-        {/* Clock Images with Scroll Animation */}
+        {/* Clock Images */}
         <motion.img
           src="/clock2.jpg"
           alt="Clock 2"
@@ -90,23 +68,14 @@ export default function TaskFlowLanding() {
       </section>
 
       {/* Features Section */}
-      <section className="py-16 px-6 max-w-6xl mx-auto grid md:grid-cols-3 gap-8 text-center">
+      <section
+        id="features"
+        className="scroll-mt-20 md:scroll-mt-40 py-16 px-6 max-w-6xl mx-auto grid md:grid-cols-3 gap-8 text-center"
+      >
         {[
-          {
-            icon: "🧠",
-            title: "Smart Sorting",
-            desc: "Automatically prioritize tasks based on urgency.",
-          },
-          {
-            icon: "📱",
-            title: "Cross-Device Sync",
-            desc: "Access your tasks anywhere, anytime.",
-          },
-          {
-            icon: "🔔",
-            title: "Reminders",
-            desc: "Never miss a deadline with timely alerts.",
-          },
+          { icon: "🧠", title: "Smart Sorting", desc: "Automatically prioritize tasks based on urgency." },
+          { icon: "📱", title: "Cross-Device Sync", desc: "Access your tasks anywhere, anytime." },
+          { icon: "🔔", title: "Reminders", desc: "Never miss a deadline with timely alerts." },
         ].map((f, i) => (
           <motion.div
             key={i}
@@ -123,8 +92,8 @@ export default function TaskFlowLanding() {
         ))}
       </section>
 
-      {/* Reviews Section */}
-      <section className="py-16 px-6 bg-gray-100 text-center">
+      {/* Testimonials Section */}
+      <section id="testimonies" className="scroll-mt-24 py-16 px-6 bg-gray-100 text-center">
         <h2 className="text-3xl font-bold mb-10">What Users Say</h2>
         <div className="grid md:grid-cols-3 gap-8 max-w-5xl mx-auto">
           {[
@@ -132,10 +101,7 @@ export default function TaskFlowLanding() {
             "The reminders are a lifesaver. I never forget anything now. – Jamie T.",
             "Simple, beautiful, and effective. Highly recommend! – Priya S.",
           ].map((quote, i) => (
-            <blockquote
-              key={i}
-              className="bg-white p-6 rounded-lg shadow text-gray-700 italic"
-            >
+            <blockquote key={i} className="bg-white p-6 rounded-lg shadow text-gray-700 italic">
               {quote}
             </blockquote>
           ))}
@@ -143,28 +109,13 @@ export default function TaskFlowLanding() {
       </section>
 
       {/* Pricing Section */}
-      <section className="py-16 px-6 text-center max-w-6xl mx-auto">
-        <h2 data-aos="fade-up" className="text-3xl font-bold mb-10">
-          Choose Your Plan
-        </h2>
-
+      <section id="pricing" className="py-16 px-6 text-center max-w-6xl mx-auto">
+        <h2 data-aos="fade-up" className="text-3xl font-bold mb-10">Choose Your Plan</h2>
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
           {[
-            {
-              name: "Free",
-              price: "$0",
-              features: ["Basic task management", "1 device sync"],
-            },
-            {
-              name: "Pro",
-              price: "$5/month",
-              features: ["Unlimited tasks", "Cross-device sync", "Reminders"],
-            },
-            {
-              name: "Team",
-              price: "$15/month",
-              features: ["Team collaboration", "Shared boards", "Priority support"],
-            },
+            { name: "Free", price: "$0", features: ["Basic task management", "1 device sync"] },
+            { name: "Pro", price: "$5/month", features: ["Unlimited tasks", "Cross-device sync", "Reminders"] },
+            { name: "Team", price: "$15/month", features: ["Team collaboration", "Shared boards", "Priority support"] },
           ].map((plan, i) => (
             <div
               key={i}
